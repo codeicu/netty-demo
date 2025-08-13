@@ -1,7 +1,5 @@
 package org.example.netty.c1;
 
-import org.junit.platform.engine.support.descriptor.ClasspathResourceSource;
-
 import java.io.File;
 import java.net.URL;
 
@@ -12,9 +10,13 @@ public class ClasspathTest {
         System.out.println(file.exists());
 
         //获取src/main下的资源
-        String data_cp = ClasspathTest.class.getClassLoader().getResource("logback.xml").getPath();
-        System.out.println(data_cp);
+        URL url = ClasspathTest.class.getClassLoader().getResource("logback.xml");
+        if (url != null) {
+            System.out.println(url.getPath());
+        } else {
+            System.out.println("资源 logback.xml 未找到");
+        }
 
-        ClasspathResourceSource from = ClasspathResourceSource.from("logback.xml");
+        // JUnit 平台类依赖已移除，这里不再创建 ClasspathResourceSource
     }
 }

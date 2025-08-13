@@ -15,7 +15,7 @@ public class TestByteBuffer {
             ByteBuffer buffer = ByteBuffer.allocate(10);
             while (true) {
                 int len = channel.read(buffer);
-                log.error("读到字节数: {}", len);
+                log.info("读到字节数: {}", len);
                 if (len == -1) {
                     break;
                 }
@@ -28,6 +28,7 @@ public class TestByteBuffer {
                 buffer.clear();
             }
         } catch (IOException e) {
+            log.error("读取文件失败", e);
         }
     }
 }
